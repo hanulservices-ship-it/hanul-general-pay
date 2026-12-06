@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hanul Services – Pay</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#27a9e1">
+<link rel="icon" href="https://transfer.hanulservices.com/og-image.png"><link rel="apple-touch-icon" href="https://transfer.hanulservices.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#27a9e1;--blue:#1d75bd;--bg:#f1f2f2;--text:#1c1c1c;--body:#231f20;--muted:#58595b;--line:#c7eafb;--pale:#eaf6fd;--warn:#fffbeb;--warn-b:#fcd34d;--ok:#ecfdf5;--ok-b:#6ee7b7;--err:#dc2626}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--body);font-size:16px;line-height:1.4;-webkit-text-size-adjust:100%}
+header{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:14px 16px;background:var(--primary)}
+header .logo{flex:none;width:38px;height:38px;border-radius:9px;background:#fff;object-fit:contain;padding:3px}
+header b{font-size:clamp(14px,4vw,18px);font-weight:700;line-height:1.15;color:#fff}
+.hide{display:none!important}
+.wrap{max-width:720px;margin:0 auto;padding:18px 14px 60px;display:grid;gap:16px}
+.sec{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 2px 10px rgba(29,117,189,.06)}
+.sec h2{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:clamp(17px,4.4vw,19px);font-weight:600;color:var(--text);line-height:1.25}
+.n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--primary);color:#fff;font-size:13px;font-weight:600;display:grid;place-items:center}
+.hint,small{color:var(--muted);font-size:13px}
+label.l{display:block;font-size:13.5px;font-weight:500;color:var(--muted);margin:12px 0 5px}
+label.l:first-of-type{margin-top:0}
+input[type=text],input[type=email],input[type=number],textarea{width:100%;font:inherit;font-size:16px;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--text);outline:0}
+input:focus,textarea:focus{border-color:var(--blue)}
+input[readonly]{background:var(--pale);color:var(--muted)}
+textarea{resize:vertical;min-height:70px}
+.amt{position:relative}.amt span{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-weight:600;color:var(--muted)}.amt input{padding-left:34px;font-weight:600}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.row2{grid-template-columns:1fr}}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:380px){.tiles{grid-template-columns:1fr}}
+.tile{display:flex;flex-direction:column;align-items:center;gap:6px;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:12px 8px;font:inherit;text-align:center;cursor:pointer;color:var(--text);line-height:1.25;min-height:104px}
+.tile img{width:48px;height:48px;border-radius:10px;object-fit:cover;border:1px solid var(--line)}
+.tile b{font-size:13.5px;font-weight:600}.tile small{font-size:11.5px}
+.tile:hover:not(:disabled){border-color:var(--blue)}
+.tile.sel{border-color:var(--blue);background:var(--pale);box-shadow:0 0 0 2px rgba(29,117,189,.15)}
+.tile:disabled{opacity:.45;cursor:not-allowed}
+.exact{text-align:center;padding:4px 0 2px}.exact .big{font-size:clamp(26px,8vw,34px);font-weight:700;color:var(--blue);line-height:1.15}
+.note{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:12px;font-size:14px;line-height:1.45;background:var(--pale);text-align:justify}
+.note.warn{background:var(--warn);border-color:var(--warn-b)}.note.ok{background:var(--ok);border-color:var(--ok-b)}
+.qrbox{text-align:center;margin-top:14px}
+img.qr{display:block;max-width:100%;max-height:420px;border-radius:12px;margin:8px auto 0;border:1px solid var(--line)}
+.btn{border:0;border-radius:12px;padding:13px 20px;font:inherit;font-weight:600;cursor:pointer;transition:.15s;text-decoration:none;display:inline-block;text-align:center}
+.btn.p{background:var(--primary);color:#fff}.btn.p:hover:not(:disabled){background:var(--blue)}
+.btn.o{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}.btn.o:hover{background:var(--pale)}
+.btn.sm{padding:8px 14px;font-size:13.5px}.btn.full{width:100%}.btn:disabled{background:#93d4f0;cursor:not-allowed}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;cursor:pointer;margin:12px 0}.chk input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--primary)}
+.drop{display:block;border:2px dashed #9ec9e6;border-radius:14px;padding:16px;text-align:center;color:var(--muted);cursor:pointer;font-size:14px}.drop:hover{border-color:var(--blue);color:var(--blue)}.drop input{display:none}
+.pv{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pv .it{position:relative}.pv img{width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.pv button{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;border:0;background:#111827;color:#fff;font-size:12px;cursor:pointer;line-height:1}
+.f.bad .drop{border-color:var(--err)}
+.err{color:var(--err);font-size:13px;margin-top:5px}.err:empty{display:none}
+details{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:14px;background:#fff}details summary{cursor:pointer;font-weight:500;color:var(--blue)}details .in{margin-top:8px;color:#374151;text-align:justify}details .in p{margin:0 0 8px}
+a{color:var(--blue)}
+.center{text-align:center;padding:30px 18px}.center h2{justify-content:center;color:var(--primary);font-size:clamp(20px,5.6vw,26px)}
+.ref{display:inline-block;margin:6px 0;padding:8px 16px;border-radius:12px;background:var(--pale);border:1px solid var(--line);font-weight:600;color:var(--blue)}
+.sum{margin-top:12px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.sum div{display:flex;justify-content:space-between;gap:12px;padding:8px 12px;font-size:14.5px;border-bottom:1px solid var(--pale)}.sum div:last-child{border-bottom:0;background:var(--pale);font-weight:700;color:var(--blue)}
+#ovl{position:fixed;inset:0;background:rgba(28,28,28,.45);display:none;place-items:center;z-index:60}
+#ovl .modal{background:#fff;border-radius:16px;padding:22px;width:min(92%,380px);text-align:center}
+.pt{font-weight:500;color:var(--blue)}.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:12px}.bar i{display:block;height:100%;width:8%;background:var(--primary);border-radius:99px;transition:width .9s ease}
+canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:70}
+.hp{position:absolute!important;left:-9999px;height:0;overflow:hidden}
+.sugw{position:relative}
+.sug{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:#fff;border:1.5px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(29,117,189,.18);z-index:25;overflow:hidden}
+.sug button{display:block;width:100%;text-align:left;font:inherit;font-size:15px;padding:12px 14px;border:0;border-bottom:1px solid var(--pale);background:#fff;color:var(--text);cursor:pointer;overflow-wrap:anywhere}
+.sug button:last-child{border-bottom:0}.sug button:hover,.sug button:focus{background:var(--pale)}
+.sug b{font-weight:600;color:var(--blue)}
+#resume{position:fixed;inset:0;background:rgba(28,28,28,.5);display:none;place-items:center;z-index:80;padding:16px}
+#resume .modal{background:#fff;border-radius:16px;padding:22px;width:min(100%,400px);text-align:center;display:grid;gap:10px}
+#resume .q{font-weight:600;color:var(--text);font-size:17px;line-height:1.3}
+.spin{display:inline-block;width:18px;height:18px;border:3px solid var(--line);border-top-color:var(--primary);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-3px}@keyframes sp{to{transform:rotate(360deg)}}
+.loading{text-align:center;margin:16px 0 4px;color:var(--muted);font-size:14.5px}
+.popt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px;cursor:pointer;background:#fff}
+.popt:first-child{margin-top:0}
+.popt input{width:20px;height:20px;margin-top:1px;flex:none;accent-color:var(--primary)}
+.popt span{display:block;line-height:1.3}.popt b{display:block;font-weight:500;font-size:14.5px;color:var(--text)}.popt small{display:block;margin-top:2px}
+.popt.on{border-color:var(--blue);background:var(--pale)}
+.f.bad .popt{border-color:var(--err)}
+</style>
+</head>
+<body>
+<header><img class="logo" src="https://transfer.hanulservices.com/og-image.png" alt="Hanul Services" onerror="this.style.display='none'"><b>Hanul Services · Pay</b></header>
+<div class="wrap" id="app">
+
+  <section class="sec" id="s1">
+    <h2><span class="n">1</span>Information</h2>
+    <label class="l" for="name">Client / Customer Name</label>
+    <input type="text" id="name" autocomplete="name" placeholder="Juan Dela Cruz" maxlength="120">
+    <div class="err" id="nameE"></div>
+    <label class="l" for="email">Email (we'll send your receipt here)</label>
+    <div class="sugw">
+      <input type="email" id="email" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="email" placeholder="you@email.com" maxlength="120">
+      <div class="sug hide" id="emailSug" role="listbox"></div>
+    </div>
+    <div class="err" id="emailE"></div>
+    <label class="l" for="invref">Order Number / Code / Request Number <small>(optional)</small></label>
+    <input type="text" id="invref" placeholder="e.g. HS-xxxx" maxlength="40">
+    <div class="f" id="purposeF" style="margin-top:14px">
+      <label class="l" style="margin-top:0">Purpose of payment <small>(select all that apply)</small></label>
+      <div id="purposeBox"></div>
+      <div class="err" id="purposeE"></div>
+    </div>
+    <label class="l" for="amount">Amount to pay</label>
+    <div class="amt"><span>₱</span><input type="number" id="amount" inputmode="decimal" min="0" step="0.01" placeholder="0.00"></div>
+    <div class="err" id="amountE"></div>
+    <div class="hp"><label>Leave empty <input type="text" id="hp" tabindex="-1" autocomplete="off"></label></div>
+    <div class="hint" id="lockHint" style="margin-top:8px"></div>
+  </section>
+
+  <section class="sec hide" id="s2">
+    <h2><span class="n">2</span>Method of payment</h2>
+    <div class="note ok" id="s2note" style="margin:0 0 12px">Enter the amount above, then choose how you want to pay.</div>
+    <div class="tiles" id="tiles"></div>
+    <div id="payBody"></div>
+  </section>
+
+  <section class="sec hide" id="s3">
+    <h2><span class="n">3</span>Upload proof &amp; submit</h2>
+    <div class="f" id="proofF"><label class="hint" style="display:block;margin-bottom:6px">Upload proof of payment (1–5 files, JPG / JPEG / PNG)</label><div id="proofBox"></div><div class="err" id="proofE"></div></div>
+    <label class="chk"><input type="checkbox" id="agreeChk"><span>I read and agree to Hanul Services' Terms &amp; Conditions</span></label>
+    <details><summary>Read Terms &amp; Conditions</summary><div class="in" id="terms"></div></details>
+    <div class="err" id="formE" style="text-align:center;margin-top:12px"></div>
+    <button class="btn p full" type="button" id="send" style="margin-top:12px">Submit ›</button>
+  </section>
+</div>
+<div id="ovl"><div class="modal"><div class="pt" id="pt">Submitting your proof…</div><div class="bar"><i id="pbar"></i></div></div></div>
+<div id="resume"><div class="modal">
+  <div class="q">You have a submission in progress. Would you like to continue?</div>
+  <div class="hint">Starting again will erase all information you have entered.</div>
+  <button class="btn p full" type="button" id="resCont" style="margin-top:6px">Continue</button>
+  <button class="btn o full" type="button" id="resNew">Start again</button>
+</div></div>
+<canvas id="cf"></canvas>
+
+<script>
+/* =====================  CONFIG – EDIT THESE  ===================== */
+const CFG = {
+  SUBMIT_URL: 'https://script.google.com/macros/s/AKfycbysnMcr5B6tOtQFAqJ6kpZpILtvYzJbHcWLuL7GTglQfYdAsyCUHqMXy1I9VbsKtOxv3Q/exec',   // the /exec URL from "clasp deploy" (see SETUP.md)
+  CONTACT_URL: 'https://www.hanulservices.com/cs-talk'
+};
+
+/* =====================  PAYMENT METHODS  ===================== */
+const FO = 'https://images.fillout.com/orgid-556336/flowpublicid-idBSr9jULdus/';
+const NOTE_QR = 'Scan the QR code (or save it and upload it in your bank app) to make payment.<br><b>Note:</b> Instapay transfer fees may apply.';
+/* max = method is disabled when the total (incl. its own fee) is above it. extra = fee added to the total. Keep in sync with METHODS in Code.gs */
+const METHODS = [
+  {id: 'mari',    t: 'MariBank',  s: 'Instapay', icon: FO + 'widgetid-799a/1R2oNJA8CC45NR8opUgEgB/icon-(2).jpg?a=aLbEL8yPCV6f4ePoGNJQaT',
+   qr: FO + 'widgetid-fr5p/9gE3f5apwbgpMqD7kUZX26/seabank.jpg?a=oPFqbvd4U7557RxiZ9EMXu', acct: 'Hanul Services *******3592', note: NOTE_QR},
+  {id: 'gcash', max: 20000, t: 'GCash', s: 'Instapay', icon: FO + 'widgetid-799a/tcvm13a3MMW7GmH8zLYos3/icon-(1).jpg?a=f2A8qh12KkRqcx6JwgvxTk',
+   qr: FO + 'widgetid-2hFc/eVdrYL42Z2qVcp4QNnohJW/GCash.jpg?a=72cGFxWS9hUHokdcJoqEkB', acct: 'Hanul Services *********WG7ESO', note: NOTE_QR},
+  {id: 'bpi', max: 20000, t: 'BPI', s: 'Bank of the Philippine Islands', icon: FO + 'widgetid-799a/x5sT8SEzBLohEMu3zgw4fX/icon-(4).jpg?a=nGXoQu9RJoyTBQE1zDBeSG',
+   qr: FO + 'widgetid-qFQv/cfE293BB8owKBJjNgb1nH5/BPIQR_HANUL2.jpg?a=nLeysqgiAg7KxPZjueZqqF', acct: 'Hanul Services ******865', note: NOTE_QR},
+  {id: 'vybe', max: 50000, t: 'Vybe', s: 'Instapay · ₱50,000 and below', icon: 'https://play-lh.googleusercontent.com/q4x23b55DkQA1r_35Bnu-3k1yNxK7mRJ_eKLgGdWFWwESyB2b-hOmEmFZ4vh_J9ZkFyGwuZFDamTTTb3l0HTtw',
+   qr: FO + 'widgetid-eYX6/44pVro1bmkUsA51YGPjyDg/17728392315293.jpg?a=vxRwmqjiPY98vcjYLJixhU', acct: 'Hanul Services ******8336', note: NOTE_QR},
+  {id: 'rcbc', t: 'RCBC', s: 'Instapay', icon: FO + 'widgetid-799a/nCRkUwSCkh74xXyhjTBkzy/icon-(7).jpg?a=7kcTnmr8RYdvciLfaPamzH',
+   qr: FO + 'widgetid-hfKw/2VsRvuHWedjaAu3cRFpUhG/IMG_20260401_2030103.jpg?a=fbTxzrxwjK6RtY7fsxmHUR', acct: 'Hanul Services *********151-7', note: NOTE_QR},
+  {id: 'qrph', extra: 10, t: 'QR PH', s: 'Bank transfer · +₱10', icon: FO + 'widgetid-799a/oPEWTESwmq4Vt7ndYk1ksR/image_qrph.jpg?a=rkWQKUJeDV3wKRgD2zcn5x',
+   qr: FO + 'widgetid-xjt3/vgB5Xj3kE3oWm1SRxt834D/QR.jpg?a=s6btN3igg4AWTkz7in3SXH', acct: 'ANGELICA M******** (HANUL SERVICES)', note: NOTE_QR},
+  {id: 'wise', extra: 15, t: 'Wise', s: '+ ₱15', icon: FO + 'widgetid-799a/mBuiqNHS1h8GKjVts4pwq9/icon.png?a=9We8YcvvnKam83dR8b2TdX', kind: 'wise'},
+  {id: 'remitly', extra: 15, t: 'Remitly', s: '+ ₱15', icon: FO + 'widgetid-799a/oeHqSbi6ouDaW2pTxS2zMH/icon-(6).jpg?a=aTeQ85HggRTazQkg162RuS', kind: 'wise'},
+  {id: 'gotyme', t: 'GoTyme', s: 'NOT AVAILABLE', icon: FO + 'widgetid-799a/aqZSrFCNMQ8NiuWEX1NpdU/icon.jpg?a=dBZsFQiyT1y5mUTwMnqFJq', off: true}
+];
+const WISE_STEPS = `<p><b>WISE / Remitly – Payment Instructions</b></p>
+<p>1. Go to HOME then click SEND<br>2. Click ADD A RECIPIENT when asked WHO ARE YOU SENDING TO.<br>3. Find and Select PHILIPPINE PESO as currency.<br>4. Click ENTER BANK DETAILS then choose SOMEONE ELSE.<br>5. Fill out details with the following:</p>
+<p><b>Local Bank Account</b><br>Full Name of the Account Holder: <b>Angelica Macalalad</b><br>Bank Name: (Select) <b>MARIBANK PHILIPPINES (A RURAL BANK) INC</b><br>Account Number: <b>1004-2263-592</b><br>Recipient Address: Calaca Batangas</p>
+<p>6. Review the amount and the sending method then click Continue.</p>`;
+const TERMS = `<p><b>TERMS &amp; CONDITIONS</b></p>
+<p><b>1. Payment &amp; Verification</b><br>• <b>Authorized Portal:</b> This page is the official way to pay Hanul Services. Please make sure you opened it from <b>pay.hanulservices.com</b> and only pay to the accounts and QR codes shown on this page.<br>• <b>Exact Amount:</b> Please pay the exact total shown on this page so your payment is credited correctly.<br>• <b>Mandatory Proof:</b> A clear screenshot or digital proof of payment (JPG, JPEG or PNG, 1–5 files) must be uploaded and submitted to facilitate verification.<br>• <b>Verification:</b> Your payment is credited only after our team has checked your proof against our records. You will receive an email from us once it has been verified.<br>• <b>Fees:</b> Any Instapay or bank transfer fees are shouldered by the client. A convenience fee is added to the amount when you choose QR PH (₱10) or Wise/Remitly (₱15).</p>
+<p><b>2. Purpose of Payment</b><br>• <b>Correct Details:</b> Please select the purpose(s) that match your transaction and enter your Order Number / Code / Request Number when you have one, so your payment is credited to the right order. Missing or wrong details may delay verification.<br>• <b>Shipping-Related Payments:</b> As agreed upon in our standard terms, shipping-related warehouse fees must be cleared promptly to ensure uninterrupted dispatch. Late settlements beyond the standard grace window are subject to local daily warehouse storage fees.</p>
+<p><b>3. Late, Missed or Incorrect Payments</b><br>• If you paid but could not submit your proof, or you paid a wrong or duplicate amount, please contact us with your name, the amount and your proof of payment. We will review it case by case.</p>
+<p><b>4. Finality of Transaction</b><br>• <b>No Cancellations:</b> Once payment is submitted and processed through our localized third-party networks, no cancellations or changes are allowed.<br>• <b>No Refunds:</b> Because orders are final upon processing, no refunds will be issued.</p>
+<p><b>5. Data Privacy</b><br>• <b>Security:</b> All personal information, proof of payment and transaction data provided are kept private and used only for effective order processing and delivery.</p>
+<p><b>6. Contact</b><br>• For questions, inquiries or concerns, email <b>admin@hanulservices.com</b> or use the Talk With Us link on hanulservices.com.</p>`;
+
+/* =====================  HELPERS  ===================== */
+const $ = s => document.querySelector(s);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const money = n => Number(n).toLocaleString('en-PH', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const num = n => Number(n).toLocaleString('en-US');
+const mDef = id => METHODS.find(m => m.id === id);
+const Q = new URLSearchParams(location.search);
+const ST = {method: null, pending: null, loading: '', proof: [], agree: false, busy: false};
+const PURPOSES = [
+  {id: 'cargo',   t: 'For Cargo & Local Shipping Releases',     s: 'Cargo fee, local delivery fee, EMS / DHL / FedEx shipping'},
+  {id: 'procure', t: 'For Procurement / Order Placement',       s: 'Pre-order, in-stock and purchasing assistance orders'},
+  {id: 'special', t: 'For Special Sourcing / Direct Invoices',  s: 'Ticketing, special requests and other invoices'}
+];
+$('#purposeBox').innerHTML = PURPOSES.map(p => `<label class="popt"><input type="checkbox" value="${p.id}"><span><b>${esc(p.t)}</b><small>${esc(p.s)}</small></span></label>`).join('');
+const getPurposes = () => [...document.querySelectorAll('#purposeBox input:checked')].map(i => i.value);
+$('#purposeBox').addEventListener('change', e => { e.target.closest('.popt').classList.toggle('on', e.target.checked); $('#purposeE').textContent = ''; $('#purposeF').classList.remove('bad'); saveDraft(); });
+
+async function api(body) {
+  const r = await fetch(CFG.SUBMIT_URL, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(body)});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || j.ok === false) throw new Error(j.error || 'HTTP ' + r.status);
+  return j;
+}
+const getAmount = () => {
+  const v = Math.round(parseFloat($('#amount').value) * 100) / 100;
+  return isFinite(v) && v > 0 ? v : 0;
+};
+const amountOk = a => a > 0;
+const totalFor = m => getAmount() + (m.extra || 0);
+
+/* =====================  PREFILL FROM LINK  =====================
+   Invoice-style links, e.g.
+   https://pay.hanulservices.com/?amt=2500&ref=HS-1023&name=Juan%20Dela%20Cruz&email=juan@mail.com&for=procure&lock=1
+   lock=1 makes the amount and reference read-only (convenience only; you still verify the proof). */
+(function prefill() {
+  const set = (id, v) => { if (v) $('#' + id).value = v.slice(0, 300); };
+  set('name', Q.get('name')); set('email', Q.get('email')); set('invref', Q.get('ref'));
+  const pf = (Q.get('for') || '').split(',').map(s => s.trim().toLowerCase());   // for=cargo,procure,special
+  document.querySelectorAll('#purposeBox input').forEach(i => { if (pf.includes(i.value)) { i.checked = true; i.closest('.popt').classList.add('on'); } });
+  const a = parseFloat(Q.get('amt'));
+  if (isFinite(a) && a > 0) $('#amount').value = a;
+  if (Q.get('lock') === '1' && $('#amount').value) {
+    $('#amount').readOnly = true; if ($('#invref').value) $('#invref').readOnly = true;
+    if (getPurposes().length) document.querySelectorAll('#purposeBox input').forEach(i => i.disabled = true);
+    $('#lockHint').textContent = 'The amount and reference on this invoice link are locked.';
+  }
+})();
+
+/* =====================  METHODS / PAY  ===================== */
+function tileHTML(m) {
+  const a = getAmount(), t = totalFor(m);
+  const noAmt = !amountOk(a), tooBig = !!(m.max && t > m.max), off = m.off || noAmt || tooBig;
+  const why = m.off ? 'NOT AVAILABLE' : (!noAmt && tooBig) ? '₱' + num(m.max) + ' and below only' : '';
+  return `<button type="button" class="tile${(ST.pending || ST.method) === m.id && !off ? ' sel' : ''}" data-id="${m.id}" ${off ? 'disabled' : ''}>
+    <img src="${esc(m.icon)}" alt="" onerror="this.style.display='none'"><b>${esc(m.t)}</b>${why ? `<small>${esc(why)}</small>` : ''}</button>`;
+}
+function renderMethods() {
+  const a = getAmount();
+  const cur = ST.method && mDef(ST.method);
+  if (cur && (cur.off || !amountOk(a) || (cur.max && totalFor(cur) > cur.max))) ST.method = null;   // amount changed, method no longer valid
+  if (!amountOk(a)) { ST.loading = ''; ST.pending = null; }
+  $('#tiles').innerHTML = METHODS.map(tileHTML).join('');
+  $('#s2note').className = 'note ok'; $('#s2note').style.textAlign = 'center';
+  $('#s2note').textContent = 'Choose a payment method below.';
+  $('#s2').classList.toggle('hide', !amountOk(a));
+  renderPay();
+}
+function renderPay() {
+  const box = $('#payBody');
+  if (ST.loading) {
+    box.innerHTML = `<p class="loading"><span class="spin"></span> ${esc(ST.loading)}</p>`;
+    $('#s3').classList.add('hide'); return;
+  }
+  const m = ST.method && mDef(ST.method);
+  if (!m) { box.innerHTML = ''; $('#s3').classList.add('hide'); return; }
+  const a = getAmount(), fee = m.extra || 0, total = a + fee;
+  let h = `<div class="sum"><div><span>Amount</span><span>PHP ${money(a)}</span></div>${fee ? `<div><span>${esc(m.t)} method fee</span><span>PHP ${money(fee)}</span></div>` : ''}<div><span>EXACT AMOUNT TO PAY</span><span>PHP ${money(total)}</span></div></div>`;
+  if (m.kind === 'wise') {
+    const mq = mDef('mari');
+    h += `<div class="qrbox"><b>Option 1: Scan the Instapay QR</b><br>${esc(mq.acct)}<div class="hint" style="margin-top:4px">${mq.note}</div>
+      <img class="qr" src="${esc(mq.qr)}" alt="MariBank Instapay QR" onerror="this.outerHTML='<small>QR image could not load. Please reload.</small>'">
+      <button type="button" class="btn o sm" data-save="${esc(mq.qr)}" style="margin-top:10px">Save QR</button></div>
+      <div class="qrbox" style="margin-top:22px"><b>Option 2: Follow the instructions below</b></div>
+      <div class="note">${WISE_STEPS}</div>`;
+  } else {
+    h += `<div class="qrbox"><b>${esc(m.t)}</b><br>${esc(m.acct)}<div class="hint" style="margin-top:4px">${m.note}</div>
+      <img class="qr" src="${esc(m.qr)}" alt="Payment QR" onerror="this.outerHTML='<small>QR image could not load. Please reload.</small>'">
+      <button type="button" class="btn o sm" data-save="${esc(m.qr)}" style="margin-top:10px">Save QR</button></div>`;
+  }
+  box.innerHTML = h;
+  $('#s3').classList.remove('hide');
+}
+function preload(srcs) {   // wait for the QR image so the details appear complete (gives up after 6 s)
+  return Promise.all(srcs.map(src => new Promise(res => { const im = new Image(); im.onload = im.onerror = () => res(); im.src = src; setTimeout(res, 6000); })));
+}
+async function chooseMethod(id) {
+  const m = mDef(id);
+  if (!m || m.off || ST.loading || ST.method === id) return;
+  ST.loading = ST.method ? 'Changing payment method…' : 'Getting details…';
+  ST.pending = id; renderMethods();
+  await Promise.all([preload(m.kind === 'wise' ? [mDef('mari').qr] : [m.qr]), sleep(800)]);
+  if (ST.pending !== id) return;   // the amount was edited meanwhile
+  ST.method = id; ST.loading = ''; ST.pending = null; renderMethods(); saveDraft();
+  $('#payBody').scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+$('#tiles').addEventListener('click', e => { const b = e.target.closest('.tile'); if (b && !b.disabled) chooseMethod(b.dataset.id); });
+$('#payBody').addEventListener('click', e => { const b = e.target.closest('[data-save]'); if (b) saveQR(b.dataset.save); });
+$('#amount').addEventListener('input', () => { $('#amountE').textContent = ''; ST.loading = ''; ST.pending = null; renderMethods(); });
+$('#agreeChk').addEventListener('change', e => ST.agree = e.target.checked);
+$('#terms').innerHTML = TERMS;
+
+async function saveQR(src) {
+  try { const r = await fetch(src), bl = await r.blob(), a = document.createElement('a'); a.href = URL.createObjectURL(bl); a.download = 'Hanul-payment-QR.jpg'; document.body.appendChild(a); a.click(); a.remove(); }
+  catch (e) { window.open(src, '_blank', 'noopener'); }   // long-press > Save image
+}
+
+/* =====================  FILES  ===================== */
+(function mountFiles() {
+  const box = $('#proofBox'), arr = ST.proof, max = 5;
+  box.innerHTML = `<label class="drop">Tap to upload proof of payment<input type="file" accept="image/jpeg,image/png" multiple></label><div class="pv"></div>`;
+  const inp = box.querySelector('input'), pv = box.querySelector('.pv');
+  const draw = () => {
+    pv.innerHTML = '';
+    arr.forEach((f, i) => {
+      const d = document.createElement('div'); d.className = 'it';
+      d.innerHTML = `<img src="${URL.createObjectURL(f)}" alt=""><button type="button" aria-label="Remove">×</button>`;
+      d.querySelector('button').onclick = () => { arr.splice(i, 1); draw(); }; pv.appendChild(d);
+    });
+  };
+  inp.onchange = () => { for (const f of inp.files) if (/^image\/(jpeg|png)$/.test(f.type) && arr.length < max) arr.push(f); inp.value = ''; draw(); $('#proofE').textContent = ''; $('#proofF').classList.remove('bad'); };
+})();
+function fileToB64(file) {   // resize to max 1600px and re-encode as JPEG to keep uploads small
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => {
+      const s = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+      c.width = Math.round(im.width * s); c.height = Math.round(im.height * s);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      res({name: file.name.replace(/\.[^.]+$/, '') + '.jpg', type: 'image/jpeg', data: c.toDataURL('image/jpeg', 0.85).split(',')[1]});
+    };
+    im.onerror = rej; im.src = url;
+  });
+}
+
+/* =====================  SUBMIT  ===================== */
+async function send() {
+  if (ST.busy) return;
+  const setE = (id, m) => { $('#' + id).textContent = m; };
+  ['nameE', 'emailE', 'amountE', 'proofE', 'formE'].forEach(i => setE(i, '')); $('#proofF').classList.remove('bad');
+  const name = $('#name').value.trim(), email = $('#email').value.trim(), amount = getAmount(), m = ST.method && mDef(ST.method);
+  const fail = (id, msg, el) => { setE(id, msg); (el || $('#' + id)).scrollIntoView({behavior: 'smooth', block: 'center'}); };
+  if (name.length < 2) return fail('nameE', 'Please enter the client / customer name.', $('#name'));
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fail('emailE', 'Please enter a valid email address.', $('#email'));
+  const purposes = getPurposes();
+  if (!purposes.length) { $('#purposeF').classList.add('bad'); return fail('purposeE', 'Please select at least one purpose.', $('#purposeF')); }
+  if (!amountOk(amount)) return fail('amountE', 'Please enter the amount to pay.', $('#amount'));
+  if (!m) return fail('formE', 'Please choose a payment method.', $('#tiles'));
+  if (!ST.proof.length) { $('#proofF').classList.add('bad'); return fail('proofE', 'Please attach your proof of payment.', $('#proofF')); }
+  if (!ST.agree) return setE('formE', 'Please read and agree to the Terms & Conditions.');
+  if (CFG.SUBMIT_URL.startsWith('PASTE_')) return setE('formE', 'This form is not connected yet (SUBMIT_URL is not set).');
+
+  ST.busy = true; $('#send').disabled = true;
+  const steps = ['Securing your proof…', 'Sending to the Hanul team…', 'Almost there…'];
+  $('#ovl').style.display = 'grid'; $('#pt').textContent = 'Submitting your proof…'; $('#pbar').style.width = '8%';
+  let k = 0; const iv = setInterval(() => { $('#pt').textContent = steps[k]; $('#pbar').style.width = Math.round((k + 1) / steps.length * 92) + '%'; k = Math.min(k + 1, steps.length - 1); }, 1100);
+  try {
+    const files = await Promise.all(ST.proof.map(fileToB64));
+    const j = await api({action: 'submit', name, email, amount, method: m.id, invoiceRef: $('#invref').value.trim(), purposes, hp: $('#hp').value, proofFiles: files});
+    clearInterval(iv); $('#pt').textContent = 'Done!'; $('#pbar').style.width = '100%'; await sleep(600);
+    $('#ovl').style.display = 'none'; done(j.reference);
+  } catch (e) {
+    clearInterval(iv); $('#ovl').style.display = 'none'; ST.busy = false; $('#send').disabled = false;
+    setE('formE', `Sorry, we couldn't send your proof (${e.message}). Please try again.`);
+  }
+}
+$('#send').addEventListener('click', send);
+
+function done(ref) {
+  clearDraft();
+  $('#app').innerHTML = `<section class="sec center"><h2>Your payment is being checked</h2><div class="ref">Payment Ref. ${esc(ref)}</div>
+    <p>We received your proof of payment. You will receive an email from us once it has been verified. Please keep your reference number.</p><p>Thank you!</p>
+    <p class="hint">Need help? <a href="${esc(CFG.CONTACT_URL)}" target="_blank" rel="noopener">Contact us</a>.</p></section>`;
+  window.scrollTo({top: 0}); confetti();
+}
+function confetti() {
+  const cv = $('#cf'), x = cv.getContext('2d'); cv.width = innerWidth; cv.height = innerHeight;
+  const P = Array.from({length: 110}, () => ({x: Math.random() * cv.width, y: -20 - Math.random() * cv.height * .5, s: 5 + Math.random() * 6, v: 2 + Math.random() * 4, a: Math.random() * 6, c: `hsl(${Math.random() * 360},85%,60%)`}));
+  let f = 0; (function draw() { x.clearRect(0, 0, cv.width, cv.height); P.forEach(p => { p.y += p.v; p.x += Math.sin(p.a += .05) * 1.5; x.fillStyle = p.c; x.fillRect(p.x, p.y, p.s, p.s * .6); }); if (++f < 220) requestAnimationFrame(draw); else x.clearRect(0, 0, cv.width, cv.height); })();
+}
+/* =====================  EMAIL SUGGESTIONS  ===================== */
+const EMAIL_DOMAINS = ['gmail.com', 'yahoo.com', 'naver.com', 'hotmail.com', 'daum.net'];
+const emailEl = $('#email'), sugEl = $('#emailSug');
+const hideSug = () => { sugEl.classList.add('hide'); sugEl.innerHTML = ''; };
+function showSug() {
+  const v = emailEl.value, at = v.indexOf('@');
+  if (at < 1 || v.indexOf('@', at + 1) !== -1) return hideSug();
+  const user = v.slice(0, at), typed = v.slice(at + 1).toLowerCase();
+  const list = EMAIL_DOMAINS.filter(d => d.startsWith(typed) && d !== typed);
+  if (!list.length) return hideSug();
+  sugEl.innerHTML = list.map(d => `<button type="button" role="option" data-v="${esc(user + '@' + d)}">${esc(user)}<b>@${esc(d)}</b></button>`).join('');
+  sugEl.classList.remove('hide');
+}
+emailEl.addEventListener('input', showSug);
+emailEl.addEventListener('focus', showSug);
+emailEl.addEventListener('blur', () => setTimeout(hideSug, 150));
+emailEl.addEventListener('keydown', e => { if (e.key === 'Escape') hideSug(); });
+sugEl.addEventListener('mousedown', e => e.preventDefault());   // keep focus so the tap registers
+sugEl.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  emailEl.value = b.dataset.v; hideSug(); $('#emailE').textContent = ''; saveDraft();
+});
+
+/* =====================  RESUME A SUBMISSION IN PROGRESS  =====================
+   Name, email, reference, amount and method are kept in this browser for 24 hours. Proof images are never stored. */
+const DKEY = 'hanulPayDraft', DTTL = 24 * 3600 * 1000;
+let draftOn = false;
+function clearDraft() { draftOn = false; try { localStorage.removeItem(DKEY); } catch (e) {} }
+function saveDraft() {
+  if (!draftOn) return;
+  try {
+    const d = {link: location.search, name: $('#name').value, email: $('#email').value, ref: $('#invref').value, amount: $('#amount').value, method: ST.method, purposes: getPurposes(), t: Date.now()};
+    if (!(d.name.trim() || d.email.trim() || d.ref.trim() || d.amount)) return localStorage.removeItem(DKEY);
+    localStorage.setItem(DKEY, JSON.stringify(d));
+  } catch (e) {}
+}
+document.addEventListener('input', saveDraft);
+function initDraft() {
+  let d = null;
+  try { d = JSON.parse(localStorage.getItem(DKEY) || 'null'); } catch (e) {}
+  const valid = d && d.link === location.search && Date.now() - d.t < DTTL && (d.name || d.email || d.ref || d.amount);
+  if (!valid) { try { localStorage.removeItem(DKEY); } catch (e) {} draftOn = true; return; }
+  const dlg = $('#resume'); dlg.style.display = 'grid';
+  $('#resCont').onclick = () => {
+    $('#name').value = d.name || ''; $('#email').value = d.email || '';
+    if (!$('#invref').readOnly) $('#invref').value = d.ref || '';
+    if (!$('#amount').readOnly && d.amount) $('#amount').value = d.amount;
+    if (!document.querySelector('#purposeBox input:disabled')) document.querySelectorAll('#purposeBox input').forEach(i => { i.checked = (d.purposes || []).includes(i.value); i.closest('.popt').classList.toggle('on', i.checked); });
+    ST.method = d.method || null; renderMethods();
+    dlg.style.display = 'none'; draftOn = true;
+  };
+  $('#resNew').onclick = () => { clearDraft(); dlg.style.display = 'none'; draftOn = true; };
+}
+renderMethods();
+initDraft();
+</script>
+</body>
+</html>
